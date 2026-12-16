@@ -3,7 +3,6 @@ from src.database import DatabaseRepository
 
 
 class TestDatabaseRepository(unittest.TestCase):
-    """тесты для репозитория."""
 
     def setUp(self):
         """Пересоздаёт БД перед каждым тестом."""

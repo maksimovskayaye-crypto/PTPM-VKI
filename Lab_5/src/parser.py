@@ -24,13 +24,7 @@ class ForumParser:
         message_selector: str = ".message",
         timeout: int = 10,
     ):
-        """
-        :param post_selector: CSS-селектор контейнера одного поста.
-        :param id_attr: HTML-атрибут, в котором хранится ID поста.
-        :param author_selector: CSS-селектор элемента с логином автора.
-        :param message_selector: CSS-селектор элемента с текстом сообщения.
-        :param timeout: таймаут HTTP-запроса в секундах.
-        """
+
         self.post_selector = post_selector
         self.id_attr = id_attr
         self.author_selector = author_selector
@@ -41,7 +35,6 @@ class ForumParser:
 
     # Загрузка страницы
     def fetch_html(self, url: str) -> str:
-        """Получить HTML-код страницы по URL."""
         response = self.session.get(url, timeout=self.timeout)
         response.raise_for_status()
         response.encoding = response.apparent_encoding
@@ -87,20 +80,16 @@ class ForumParser:
 
         return posts
 
+    # Парсинг
     def parse_page(self, url: str) -> List[Dict[str, Any]]:
-        """Загрузить страницу и распарсить её."""
         html = self.fetch_html(url)
         return self.parse_html(html)
 
-    # ---------- Сохранение в БД ----------
     def save_to_db(
         self,
         parsed_data: List[Dict[str, Any]],
         repository: DatabaseRepository,
     ) -> int:
-        """
-        Сохранить распарсенные данные в БД через репозиторий
-        """
         saved_count = 0
         for item in parsed_data:
             try:

@@ -12,7 +12,6 @@ FIXTURE_PATH = os.path.join(
 
 
 class TestForumParser(unittest.TestCase):
-    """Тесты парсера"""
 
     def setUp(self):
         with open(FIXTURE_PATH, "r", encoding="utf-8") as f:
@@ -22,7 +21,7 @@ class TestForumParser(unittest.TestCase):
     # корректное извлечение данных
     def test_parse_html_extracts_valid_posts(self):
         posts = self.parser.parse_html(self.html)
-        self.assertEqual(len(posts), 3)  # 4-й пост без ID отброшен
+        self.assertEqual(len(posts), 3)
 
         ids = {p["id"] for p in posts}
         self.assertEqual(ids, {101, 102, 103})
