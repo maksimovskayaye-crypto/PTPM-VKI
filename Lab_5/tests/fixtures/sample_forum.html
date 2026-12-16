@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><title>Тестовый форум</title></head>
+<body>
+  <div class="post" data-post-id="101">
+    <div class="author">alice</div>
+    <div class="message">Привет, это <b>первый</b> пост!</div>
+  </div>
+
+  <div class="post" data-post-id="102">
+    <div class="author">bob</div>
+    <div class="message">Ответ bob-а с <i>разметкой</i>.</div>
+  </div>
+
+  <div class="post" data-post-id="103">
+    <div class="author">alice</div>
+    <div class="message">Ещё одно сообщение от alice.</div>
+  </div>
+
+  <!--Невалидный пост-->
+  <div class="post">
+    <div class="author">ghost</div>
+    <div class="message">Не должно попасть в результат</div>
+  </div>
+</body>
+</html>
